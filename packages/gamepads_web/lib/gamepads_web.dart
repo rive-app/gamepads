@@ -50,6 +50,13 @@ class _GamepadState {
   return (vendorId: null, productId: null);
 }
 
+/// Safari numbers these controllers' face buttons by printed letter, so its
+/// button 0 is the right button rather than the bottom one.
+const _safariNintendoIds = {
+  'Pro Controller Extended Gamepad',
+  'Joy-Con (L/R) Extended Gamepad',
+};
+
 /// A web implementation of the GamepadsWebPlatform of the GamepadsWeb plugin.
 class GamepadsWeb extends GamepadsPlatformInterface {
   int _gamepadCount = 0;
@@ -82,12 +89,14 @@ class GamepadsWeb extends GamepadsPlatformInterface {
           // Triggers (buttons 6/7) report analog 0.0-1.0 values,
           // so emit them as analog events for proper axis mapping.
           final isTrigger = i == 6 || i == 7;
+          final swapPair = i < 4 && _safariNintendoIds.contains(gamepad.id);
+          final button = swapPair ? i ^ 1 : i;
           emitGamepadEvent(
             GamepadEvent(
               gamepadId: gamepadId,
               timestamp: DateTime.now().millisecondsSinceEpoch,
               type: isTrigger ? KeyType.analog : KeyType.button,
-              key: isTrigger ? 'trigger $i' : 'button $i',
+              key: isTrigger ? 'trigger $i' : 'button $button',
               value: buttons[i].value,
               vendorId: ids.vendorId,
               productId: ids.productId,

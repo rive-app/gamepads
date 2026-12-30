@@ -29,7 +29,11 @@ dependencies:
   flutter:
     sdk: flutter
   gamepads_android: ^0.1.7
-  gamepads_darwin: ^0.1.2+4
+  gamepads_darwin:
+    # Same rationale as `gamepads_windows` below: picks up the local Nintendo
+    # face button fix instead of the pub.dev version. Restore to
+    # `gamepads_darwin: ^0.1.2+4` when upstreaming.
+    path: ../gamepads_darwin
   gamepads_ios: ^0.1.3+3
   gamepads_linux: ^0.1.2
   gamepads_platform_interface: ^0.1.3

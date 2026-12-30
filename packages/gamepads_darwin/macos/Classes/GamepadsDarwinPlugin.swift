@@ -7,6 +7,10 @@ enum FixedKey: String {
     case buttonOptions
     case buttonHome
     case touchpadButton
+    case buttonBottom
+    case buttonRight
+    case buttonLeft
+    case buttonTop
 }
 
 public class GamepadsDarwinPlugin: NSObject, FlutterPlugin {
@@ -54,6 +58,20 @@ public class GamepadsDarwinPlugin: NSObject, FlutterPlugin {
     /// buttons report "capsule.portrait"). For other elements, returns
     /// nil so the caller falls back to SF Symbol names.
     private func getFixedKey(gamepad: GCExtendedGamepad, element: GCControllerElement) -> FixedKey? {
+        if hasNintendoFaceButtons(gamepad: gamepad) {
+            if element === gamepad.buttonA {
+                return .buttonRight
+            }
+            if element === gamepad.buttonB {
+                return .buttonBottom
+            }
+            if element === gamepad.buttonX {
+                return .buttonTop
+            }
+            if element === gamepad.buttonY {
+                return .buttonLeft
+            }
+        }
         if element === gamepad.buttonMenu {
             return .buttonMenu
         }
@@ -78,6 +96,16 @@ public class GamepadsDarwinPlugin: NSObject, FlutterPlugin {
             }
         }
         return nil
+    }
+
+    /// GameController names these controllers' face buttons by printed letter,
+    /// so buttonA is the right button rather than the bottom one.
+    private func hasNintendoFaceButtons(gamepad: GCExtendedGamepad) -> Bool {
+        guard #available(macOS 10.15, *) else {
+            return false
+        }
+        let category = gamepad.controller?.productCategory
+        return category == "Switch Pro Controller" || category == "Nintendo Switch Joy-Con (L/R)"
     }
 
     private func getValues(element: GCControllerElement, fixedKey: FixedKey? = nil) -> [(String, Float)] {

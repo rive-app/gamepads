@@ -37,6 +37,11 @@ class MacosMapping extends PlatformMapping {
     'buttonOptions': GamepadButton.back,
     'buttonHome': GamepadButton.home,
     'touchpadButton': GamepadButton.touchpad,
+    // Nintendo face buttons, whose SF Symbols match Xbox's in other positions
+    'buttonBottom': GamepadButton.a,
+    'buttonRight': GamepadButton.b,
+    'buttonLeft': GamepadButton.x,
+    'buttonTop': GamepadButton.y,
     // Xbox-style face buttons
     'a.circle': GamepadButton.a,
     'b.circle': GamepadButton.b,

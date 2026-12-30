@@ -354,6 +354,25 @@ void main() {
       );
     });
 
+    test('normalizes Nintendo face buttons by position', () {
+      expect(
+        mapping.normalizeButton('buttonBottom', 1.0)?.button,
+        GamepadButton.a,
+      );
+      expect(
+        mapping.normalizeButton('buttonRight', 1.0)?.button,
+        GamepadButton.b,
+      );
+      expect(
+        mapping.normalizeButton('buttonLeft', 1.0)?.button,
+        GamepadButton.x,
+      );
+      expect(
+        mapping.normalizeButton('buttonTop', 1.0)?.button,
+        GamepadButton.y,
+      );
+    });
+
     test('normalizes back/select buttons', () {
       expect(
         mapping.normalizeButton('capsule.portrait', 1.0)?.button,

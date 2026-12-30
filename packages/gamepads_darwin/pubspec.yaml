@@ -1,5 +1,6 @@
 name: gamepads_darwin
-resolution: workspace
+# resolution: workspace
+# ^ Removed on this fork branch, for the same reason as in `gamepads_web`.
 description: MacOS implementation of gamepads, a Flutter plugin to handle gamepad input across multiple platforms.
 version: 0.1.2+4
 homepage: https://github.com/flame-engine/gamepads
