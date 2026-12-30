@@ -83,14 +83,14 @@ class GamepadsWeb extends GamepadsPlatformInterface {
         _lastGamepadStates[gamepadId] = _GamepadState(buttons.length);
         lastState = _lastGamepadStates[gamepadId]!;
       }
+      final byLetter = _safariNintendoIds.contains(gamepad.id);
       for (var i = 0; i < buttons.length; i++) {
         if (lastState.keyStates[i] != buttons[i].value) {
           lastState.keyStates[i] = buttons[i].value;
           // Triggers (buttons 6/7) report analog 0.0-1.0 values,
           // so emit them as analog events for proper axis mapping.
           final isTrigger = i == 6 || i == 7;
-          final swapPair = i < 4 && _safariNintendoIds.contains(gamepad.id);
-          final button = swapPair ? i ^ 1 : i;
+          final button = byLetter && i < 4 ? const [1, 0, 3, 2][i] : i;
           emitGamepadEvent(
             GamepadEvent(
               gamepadId: gamepadId,

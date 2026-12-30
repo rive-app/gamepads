@@ -10,17 +10,17 @@ import 'package:gamepads_web/gamepads_web.dart';
 import 'package:web/web.dart' as web;
 
 void main() {
-  const byLetter = ['button 1', 'button 0', 'button 3', 'button 2'];
-  const byPosition = ['button 0', 'button 1', 'button 2', 'button 3'];
+  const swapped = ['button 1', 'button 0', 'button 3', 'button 2'];
+  const unchanged = ['button 0', 'button 1', 'button 2', 'button 3'];
 
   for (final (id, keys) in [
-    ('Pro Controller Extended Gamepad', byLetter),
-    ('Joy-Con (L/R) Extended Gamepad', byLetter),
+    ('Pro Controller Extended Gamepad', swapped),
+    ('Joy-Con (L/R) Extended Gamepad', swapped),
     (
       'Pro Controller (STANDARD GAMEPAD Vendor: 057e Product: 2009)',
-      byPosition,
+      unchanged,
     ),
-    ('Xbox Wireless Controller Extended Gamepad', byPosition),
+    ('Xbox Wireless Controller Extended Gamepad', unchanged),
   ]) {
     test('reports the face buttons of $id by position', () async {
       final plugin = GamepadsWeb();
